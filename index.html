@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overwatch Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">
+            OVERWATCH HUB
+        </a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item ms-lg-3 mt-2 mt-lg-0" id="estadoSesionNav">
+                    <a href="login.html" class="btn btn-sm btn-orange">
+                        <i class="bi bi-person-circle me-1"></i> Iniciar sesión
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<header class="hero" id="inicio">
+    <div class="container">
+        <div class="col-lg-7">
+            <h1>
+                DESCUBRE EL UNIVERSO DE
+                <span>OVERWATCH</span>
+            </h1>
+
+            <p class="lead text-light mt-3">
+                Explora héroes, mapas, estadísticas y descubre
+                las mejores combinaciones para tu equipo.
+            </p>
+
+            <a href="heroes.html" class="btn btn-orange mt-3">
+                Explorar héroes
+                <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</header>
+
+<div id="avisoDestacadoInicio" class="container mt-4 d-none">
+    <div class="p-3 rounded d-flex align-items-center justify-content-between gap-3"
+         style="background-color: #1b2833; border-left: 5px solid #f06425; border-top: 1px solid #34434e; border-right: 1px solid #34434e; border-bottom: 1px solid #34434e;">
+        <div class="d-flex align-items-center gap-2">
+            <span class="badge badge-orange">AVISO</span>
+            <span id="textoAvisoInicio" class="small text-light"></span>
+        </div>
+    </div>
+</div>
+
+<div id="zonaDinamicaInicio" class="container mt-4">
+    <div class="row g-4">
+        <div id="tarjetaCompAdmin" class="col-md-6 d-none">
+            <div class="game-card">
+                <div class="card-body">
+                    <span class="badge badge-orange mb-2">COMPOSICIÓN DE LA SEMANA</span>
+                    <h4 id="tituloCompInicio"></h4>
+                    <p class="small text-light mb-2">
+                        <strong>Héroes sugeridos:</strong> <span id="heroesCompInicio"></span>
+                    </p>
+                    <p id="descCompInicio" class="small text-secondary mb-0"></p>
+                </div>
+            </div>
+        </div>
+
+        <div id="tarjetaFavoritosUsuario" class="col-md-6 d-none">
+            <div class="game-card">
+                <div class="card-body">
+                    <span class="badge badge-orange mb-2">MI PERFIL DE JUGADOR</span>
+                    <h4>Mis héroes favoritos</h4>
+                    <p id="resumenFavsUsuario" class="small text-secondary mb-3">
+                        Aún no tienes héroes guardados en tu lista.
+                    </p>
+                    <a href="heroes.html" class="btn btn-orange btn-sm">Ir a elegir favoritos</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="container py-5" id="heroes">
+    <h2 class="section-title">Explora los héroes</h2>
+    <p class="text-secondary">
+        Conoce a los personajes disponibles en Overwatch 2.
+    </p>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="game-card">
+                <img id="imgRolTank" src="img/New_Tank_Icon.webp" alt="Tanques" class="rol-img">
+                <div class="card-body">
+                    <h4 class="mt-3">Tanques</h4>
+                    <p>Héroes encargados de proteger al equipo y controlar espacios.</p>
+                    <a href="heroes.html?rol=tank" class="btn btn-orange btn-sm">
+                        Ver héroes
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="game-card">
+                <img id="imgRolDamage" src="img/New_Damage_Icon.webp" alt="Daño" class="rol-img">
+                <div class="card-body">
+                    <h4 class="mt-3">Daño</h4>
+                    <p>Personajes especializados en eliminar enemigos y presionar.</p>
+                    <a href="heroes.html?rol=damage" class="btn btn-orange btn-sm">
+                        Ver héroes
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="game-card">
+                <img id="imgRolSupport" src="img/New_Support_Icon.webp" alt="Apoyo" class="rol-img">
+                <div class="card-body">
+                    <h4 class="mt-3">Apoyo</h4>
+                    <p>Héroes que ayudan a mantener vivo y fortalecer al equipo.</p>
+                    <a href="heroes.html?rol=support" class="btn btn-orange btn-sm">
+                        Ver héroes
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5" id="mapas">
+    <h2 class="section-title">Mapas y modos de juego</h2>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="game-card">
+                <div class="img-wrapper">
+                    <img id="imgMapaInicio" src="img/mapas.jpg" alt="Mapas">
+                </div>
+                <div class="card-body">
+                    <h4>Mapas</h4>
+                    <p>Consulta los escenarios y conoce sus características.</p>
+                    <a href="mapas.html" class="btn btn-orange btn-sm">
+                        <i class="bi bi-map me-1"></i>Explorar mapas
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="game-card">
+                <div class="img-wrapper">
+                    <img id="imgModoInicio" src="img/modos.jpg" alt="Modos de juego">
+                </div>
+                <div class="card-body">
+                    <h4>Modos de juego</h4>
+                    <p>Descubre las diferentes modalidades disponibles.</p>
+                    <a href="modos.html" class="btn btn-orange btn-sm">
+                        <i class="bi bi-controller me-1"></i>Ver modos
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5" id="estadisticas">
+    <h2 class="section-title">Estadísticas</h2>
+    <p class="text-secondary">
+        Consulta el rendimiento de los héroes.
+    </p>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <a href="estadisticas.html" class="text-decoration-none text-white d-block h-100">
+                <div class="stat-box h-100">
+                    <i class="bi bi-trophy icon-box"></i>
+                    <h4 class="mt-3">Win Rate</h4>
+                    <p class="text-secondary">Porcentaje de victorias.</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="estadisticas.html" class="text-decoration-none text-white d-block h-100">
+                <div class="stat-box h-100">
+                    <i class="bi bi-bar-chart icon-box"></i>
+                    <h4 class="mt-3">Pick Rate</h4>
+                    <p class="text-secondary">Frecuencia de selección.</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="estadisticas.html" class="text-decoration-none text-white d-block h-100">
+                <div class="stat-box h-100">
+                    <i class="bi bi-slash-circle icon-box"></i>
+                    <h4 class="mt-3">Ban Rate</h4>
+                    <p class="text-secondary">Frecuencia de bloqueos.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5" id="composiciones">
+    <h2 class="section-title">Composiciones recomendadas</h2>
+    <p class="text-secondary">
+        Descubre combinaciones de héroes y sus posibles sinergias.
+    </p>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="game-card">
+                <div class="card-body">
+                    <span class="badge badge-orange">COMPOSICIÓN</span>
+                    <h4 class="mt-3">Composición equilibrada</h4>
+                    <p>
+                        Una combinación de héroes con diferentes roles
+                        para mantener un equipo balanceado.
+                    </p>
+                    <ul class="text-light">
+                        <li>1 Tanque</li>
+                        <li>2 Daño</li>
+                        <li>2 Apoyo</li>
+                    </ul>
+                    <a href="composiciones.html" class="btn btn-orange btn-sm">
+                        Ver composición
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="game-card">
+                <div class="card-body">
+                    <span class="badge badge-orange">SINERGIAS</span>
+                    <h4 class="mt-3">Sinergias entre héroes</h4>
+                    <p>
+                        Consulta qué personajes pueden complementarse
+                        y cómo aprovechar sus habilidades.
+                    </p>
+                    <a href="composiciones.html" class="btn btn-orange btn-sm">
+                        Explorar sinergias
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="py-4 mt-5">
+    <div class="container text-center">
+        <h5 class="text-light">
+            OVERWATCH HUB
+        </h5>
+        <small>
+            Información obtenida mediante OverFast API.
+            Proyecto no oficial y sin afiliación con Blizzard Entertainment.
+        </small>
+    </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/inicio.js"></script>
+<script src="js/sesion.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const aviso = localStorage.getItem("avisoDestacadoHub");
+        const cajaAviso = document.getElementById("avisoDestacadoInicio");
+        const textoAviso = document.getElementById("textoAvisoInicio");
+        if (aviso && cajaAviso && textoAviso) {
+            textoAviso.textContent = aviso;
+            cajaAviso.classList.remove("d-none");
+        }
+
+        const comp = JSON.parse(localStorage.getItem("compDestacadaHub") || "null");
+        const tarjetaComp = document.getElementById("tarjetaCompAdmin");
+        if (comp && tarjetaComp) {
+            document.getElementById("tituloCompInicio").textContent = comp.titulo;
+            document.getElementById("heroesCompInicio").textContent = comp.heroes;
+            document.getElementById("descCompInicio").textContent = comp.descripcion || "";
+            tarjetaComp.classList.remove("d-none");
+        }
+
+        const sesion = typeof obtenerSesionHub === "function" ? obtenerSesionHub() : null;
+        const tarjetaFavs = document.getElementById("tarjetaFavoritosUsuario");
+        if (sesion && tarjetaFavs) {
+            const favs = JSON.parse(localStorage.getItem("favoritosHeroesHub") || "[]");
+            const resumen = document.getElementById("resumenFavsUsuario");
+            resumen.textContent = favs.length > 0
+                ? `Tienes ${favs.length} favorito(s): ${favs.join(", ")}.`
+                : "Aún no tienes héroes guardados en tu lista.";
+            tarjetaFavs.classList.remove("d-none");
+        }
+    });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

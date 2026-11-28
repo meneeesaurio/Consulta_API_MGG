@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrador | Overwatch Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+    <script src="js/sesion.js"></script>
+    <script>protegerRutaAdmin();</script>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                  OVERWATCH HUB
+            </a>
+            <div id="estadoSesionNav" class="d-flex align-items-center"></div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <span class="badge badge-orange mb-2">ZONA ADMINISTRADOR</span>
+        <h2 class="section-title">Gestión del Hub</h2>
+ 
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="stat-box h-100">
+                    <div class="icon-box mb-2"><i class="bi bi-star-fill"></i></div>
+                    <h3 id="totalFavoritosAdmin">0</h3>
+                    <p class="small mb-0">Héroes favoritos registrados</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-box h-100">
+                    <div class="icon-box mb-2"><i class="bi bi-megaphone-fill"></i></div>
+                    <h5>Aviso activo</h5>
+                    <p id="avisoActualPreview" class="small mb-0">Sin aviso publicado.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-box h-100">
+                    <div class="icon-box mb-2"><i class="bi bi-diagram-3-fill"></i></div>
+                    <h5>Composición destacada</h5>
+                    <p id="compActualPreview" class="small mb-0">Sin composición personalizada.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="game-card">
+                    <div class="card-body">
+                        <h4>Configurar destacados del Inicio</h4>
+                        <p class="small">Los cambios guardados aquí aparecerán automáticamente en la página principal.</p>
+
+                        <div class="mb-3">
+                            <label for="inputAvisoAdmin" class="form-label fw-bold">Aviso general del Hub</label>
+                            <input type="text" id="inputAvisoAdmin" class="form-control bg-dark text-light border-secondary"
+                                   placeholder="Ej. Temporada activa: revisa el meta actual antes de jugar competitivo.">
+                        </div>
+
+                        <hr class="border-secondary my-4">
+
+                        <h5 class="mb-3">Composición recomendada de la semana</h5>
+                        <div class="mb-3">
+                            <label for="inputTituloComp" class="form-label fw-bold">Nombre de la composición</label>
+                            <input type="text" id="inputTituloComp" class="form-control bg-dark text-light border-secondary"
+                                   placeholder="Ej. Dive ofensivo">
+                        </div>
+                        <div class="mb-3">
+                            <label for="inputHeroesComp" class="form-label fw-bold">Héroes sugeridos</label>
+                            <input type="text" id="inputHeroesComp" class="form-control bg-dark text-light border-secondary"
+                                   placeholder="Ej. Winston, Tracer, Genji, Ana, Lúcio">
+                        </div>
+                        <div class="mb-3">
+                            <label for="inputDescComp" class="form-label fw-bold">Estrategia breve</label>
+                            <textarea id="inputDescComp" rows="2" class="form-control bg-dark text-light border-secondary"
+                                      placeholder="Ej. Ideal para presionar objetivos aislados y controlar zonas altas."></textarea>
+                        </div>
+
+                        <div class="d-flex gap-2 flex-wrap mt-2">
+                            <button type="button" class="btn btn-orange" onclick="guardarConfiguracionAdmin()">
+                                <i class="bi bi-save me-1"></i> Guardar cambios
+                            </button>
+                            <button type="button" class="btn btn-orange" onclick="limpiarDatosHub()">
+                                <i class="bi bi-trash me-1"></i> Resetear todo
+                            </button>
+                        </div>
+                        <div id="feedbackAdmin" class="text-success small mt-3 d-none">
+                            Cambios guardados correctamente en el almacenamiento local.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="game-card">
+                    <div class="card-body">
+                        <h4>Héroes marcados como favoritos</h4>
+                        <p class="small">Lista en tiempo real de los héroes que los usuarios han guardado.</p>
+                        <ul id="listaFavoritosAdmin" class="list-group list-group-flush mb-3"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function cargarMetricasAdmin() {
+            const favs = JSON.parse(localStorage.getItem("favoritosHeroesHub") || "[]");
+            const aviso = localStorage.getItem("avisoDestacadoHub") || "";
+            const comp = JSON.parse(localStorage.getItem("compDestacadaHub") || "null");
+
+            document.getElementById("totalFavoritosAdmin").textContent = Array.isArray(favs) ? favs.length : 0;
+            document.getElementById("avisoActualPreview").textContent = aviso || "Sin aviso publicado.";
+            document.getElementById("compActualPreview").textContent = comp ? comp.titulo : "Sin composición personalizada.";
+
+            document.getElementById("inputAvisoAdmin").value = aviso;
+            if (comp) {
+                document.getElementById("inputTituloComp").value = comp.titulo || "";
+                document.getElementById("inputHeroesComp").value = comp.heroes || "";
+                document.getElementById("inputDescComp").value = comp.descripcion || "";
+            }
+
+            const lista = document.getElementById("listaFavoritosAdmin");
+            lista.innerHTML = "";
+            if (!Array.isArray(favs) || favs.length === 0) {
+                lista.innerHTML = `<li class="list-group-item bg-transparent text-secondary px-0">Aún no hay héroes favoritos guardados.</li>`;
+            } else {
+                favs.forEach((heroe) => {
+                    const li = document.createElement("li");
+                    li.className = "list-group-item bg-transparent text-light border-secondary px-0 d-flex justify-content-between align-items-center";
+                    li.innerHTML = `<span><i class="bi bi-star-fill text-warning me-2"></i>${heroe}</span>`;
+                    lista.appendChild(li);
+                });
+            }
+        }
+
+        function guardarConfiguracionAdmin() {
+            const aviso = document.getElementById("inputAvisoAdmin").value.trim();
+            const titulo = document.getElementById("inputTituloComp").value.trim();
+            const heroes = document.getElementById("inputHeroesComp").value.trim();
+            const descripcion = document.getElementById("inputDescComp").value.trim();
+
+            if (aviso) {
+                localStorage.setItem("avisoDestacadoHub", aviso);
+            } else {
+                localStorage.removeItem("avisoDestacadoHub");
+            }
+
+            if (titulo && heroes) {
+                localStorage.setItem("compDestacadaHub", JSON.stringify({ titulo, heroes, descripcion }));
+            } else {
+                localStorage.removeItem("compDestacadaHub");
+            }
+
+            cargarMetricasAdmin();
+            const fb = document.getElementById("feedbackAdmin");
+            fb.classList.remove("d-none");
+            setTimeout(() => fb.classList.add("d-none"), 3000);
+        }
+
+        function limpiarDatosHub() {
+            localStorage.removeItem("favoritosHeroesHub");
+            localStorage.removeItem("avisoDestacadoHub");
+            localStorage.removeItem("compDestacadaHub");
+            document.getElementById("inputAvisoAdmin").value = "";
+            document.getElementById("inputTituloComp").value = "";
+            document.getElementById("inputHeroesComp").value = "";
+            document.getElementById("inputDescComp").value = "";
+            cargarMetricasAdmin();
+        }
+
+        document.addEventListener("DOMContentLoaded", cargarMetricasAdmin);
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+:root {
+    --fondo: #101820;
+    --panel: #1b2833;
+    --naranja: #f06425;
+    --texto: #ffffff;
+    --secundario: #aab5bf;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--fondo);
+    color: var(--texto);
+    font-family: Arial, sans-serif;
+}
+
+/* =========================================
+   NAVEGACIÓN Y HERO
+   ========================================= */
+.navbar {
+    background-color: #17232d;
+    border-bottom: 1px solid #34434e;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    color: var(--naranja) !important;
+    font-size: 24px;
+}
+
+.nav-link {
+    color: #d5dce2 !important;
+    margin: 0 7px;
+}
+
+.nav-link:hover {
+    color: var(--naranja) !important;
+}
+
+.hero {
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(16, 24, 32, 0.98), rgba(16, 24, 32, 0.45)),
+        url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1600')
+        center / cover;
+    padding: 70px 0;
+}
+
+.hero h1 {
+    font-size: 55px;
+    font-weight: 900;
+}
+
+.hero span {
+    color: var(--naranja);
+}
+
+/* =========================================
+   BOTONES UNIFICADOS (NARANJA)
+   ========================================= */
+.btn,
+.btn-orange,
+.btn-outline-light,
+.btn-outline-secondary,
+.game-card .card-body .btn,
+#mapas .game-card .card-body .btn {
+    background-color: var(--naranja) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 6px;
+    padding: 9px 18px;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover,
+.btn-orange:hover,
+.btn-outline-light:hover,
+.btn-outline-secondary:hover,
+.game-card .card-body .btn:hover,
+#mapas .game-card .card-body .btn:hover {
+    background-color: #d84d17 !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+.hero .btn,
+.hero .btn-orange {
+    padding: 12px 25px;
+}
+
+/* =========================================
+   SECCIONES, ETIQUETAS Y ESTADÍSTICAS
+   ========================================= */
+.section-title {
+    font-weight: bold;
+    border-left: 5px solid var(--naranja);
+    padding-left: 12px;
+    margin-bottom: 25px;
+}
+
+.icon-box {
+    font-size: 35px;
+    color: var(--naranja);
+}
+
+.badge-orange {
+    background-color: #f96316 !important;
+    color: #ffffff !important;
+}
+
+.stat-box {
+    background-color: var(--panel);
+    border: 1px solid #34434e;
+    border-radius: 10px;
+    padding: 25px;
+    text-align: center;
+}
+
+#mensajeHeroes {
+    margin-top: 8px;
+}
+
+/* =========================================
+   TARJETAS GENERALES Y HÉROES
+   ========================================= */
+.game-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--panel);
+    border: 1px solid #34434e;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--naranja);
+}
+
+.game-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.game-card img.rol-img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    padding: 22px;
+    background: linear-gradient(135deg, #131c24, #223240);
+    border-bottom: 1px solid #34434e;
+}
+
+.game-card img.heroe-img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    object-position: center bottom;
+    padding-top: 10px;
+    background: linear-gradient(180deg, #15202b 0%, #1b2833 100%);
+}
+
+.game-card .card-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 20px;
+}
+
+.game-card p {
+    color: var(--secundario);
+}
+
+.game-card .card-body .badge.badge-orange {
+    align-self: flex-start;
+    width: fit-content;
+    letter-spacing: 0.4px;
+}
+
+.game-card .card-body .btn {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+.game-card .card-body .detalle-heroe {
+    margin-top: auto;
+    padding-top: 6px;
+}
+
+/* =========================================
+   MAPAS Y MODOS DE JUEGO (index.html)
+   ========================================= */
+#mapas .game-card .img-wrapper {
+    position: relative;
+    height: 175px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #131c24, #223240);
+    overflow: hidden;
+}
+
+#mapas .game-card .img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.25s ease;
+}
+
+#mapas .game-card .img-wrapper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(16, 24, 32, 0.08), rgba(16, 24, 32, 0.65));
+    pointer-events: none;
+}
+
+#mapas .game-card:hover .img-wrapper img {
+    transform: scale(1.03);
+}
+
+#mapas .game-card .card-body {
+    flex-grow: 0;
+    padding: 18px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#mapas .game-card .card-body .btn {
+    margin-top: 14px;
+}
+
+#imgModoInicio {
+    width: auto;
+    height: auto;
+    max-width: 110px;
+    max-height: 110px;
+    object-fit: contain;
+    padding: 12px;
+}
+
+/* =========================================
+   PIE DE PÁGINA Y RESPONSIVE
+   ========================================= */
+footer {
+    background-color: #17232d;
+    border-top: 1px solid #34434e;
+    color: var(--secundario);
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 38px;
+    }
+}
